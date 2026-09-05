@@ -8,6 +8,27 @@ from scraper import YouTubeScraper
 # Konfigurasi Halaman Streamlit
 st.set_page_config(page_title="YouTube Data Scraper", page_icon="▶️", layout="wide")
 
+# --- FITUR KUNCI PASSWORD ---
+PASSWORD_RAHASIA = "smk" # Silakan ganti password ini sesuai keinginan Anda
+
+if "authenticated" not in st.session_state:
+    st.session_state.authenticated = False
+
+if not st.session_state.authenticated:
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        st.title("🔒 Aplikasi Terkunci")
+        st.info("Aplikasi ini bersifat privat. Silakan masukkan password untuk melanjutkan.")
+        pwd_input = st.text_input("Password", type="password")
+        if st.button("Buka Aplikasi", type="primary"):
+            if pwd_input == PASSWORD_RAHASIA:
+                st.session_state.authenticated = True
+                st.rerun()
+            else:
+                st.error("❌ Password salah!")
+    st.stop() # Hentikan kode di bawah ini berjalan jika belum memasukkan password yang benar
+
+
 st.title("▶️ YouTube Data Scraper")
 st.markdown("Aplikasi untuk scraping metadata video YouTube.")
 
